@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Nabilah Sahira">
+<title>Education | Portfolio &amp; Resume of Nabilah Sahira</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Great+Vibes&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+
+<style>
+:root{
+  --bg:#FAF5EC;
+  --surface:#F4EDE0;
+  --bar-brown:#7D5A44;
+  --ink:#4A3425;
+  --deep:#3D281A;
+  --muted:#7A5C48;
+  --cream:#FFFDF9;
+  --line:rgba(61,40,26,.16);
+  --text-scale:1;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  width:100%;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:'Cormorant Garamond',serif;
+  font-size:calc(17px * var(--text-scale));
+  line-height:1.72;
+  overflow-x:hidden;
+}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--deep);outline-offset:4px}
+
+.notif{
+  background:var(--bar-brown);
+  color:var(--cream);
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;
+  font-size:calc(1.05rem * var(--text-scale));
+  padding:7px 0;
+  overflow:hidden;
+  white-space:nowrap;
+}
+.notif-track{
+  display:inline-block;
+  padding-left:100%;
+  animation:marquee 18s linear infinite;
+}
+.notif:hover .notif-track{animation-play-state:paused}
+@keyframes marquee{
+  0%{transform:translateX(0)}
+  100%{transform:translateX(-100%)}
+}
+
+header{
+  position:sticky;
+  top:0;
+  z-index:50;
+  background:rgba(250,245,236,.95);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.nav{
+  max-width:1280px;
+  margin:0 auto;
+  padding:15px 36px;
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+}
+.brand{
+  font-family:'Great Vibes',cursive;
+  font-size:2.35rem;
+  line-height:1;
+  text-decoration:none;
+  color:var(--deep);
+}
+.links{
+  display:flex;
+  flex-wrap:wrap;
+  gap:24px;
+}
+.links a{
+  text-decoration:none;
+  font-family:'Montserrat',sans-serif;
+  font-size:.76rem;
+  font-weight:500;
+  letter-spacing:.5px;
+  padding:4px 0;
+  border-bottom:1.5px solid transparent;
+  color:var(--deep);
+  transition:border-color .25s,color .25s;
+}
+.links a:hover{
+  border-color:var(--deep);
+  color:var(--bar-brown);
+}
+.links a.on{
+  border-color:var(--deep);
+  font-weight:600;
+}
+
+.nav-right{
+  display:inline-flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:14px;
+}
+
+/* Boxed A- A A+ Controls */
+.font-tools{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding-left:14px;
+  border-left:1px solid var(--line);
+}
+.font-box{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-width:30px;
+  height:26px;
+  padding:0 7px;
+  background:var(--cream);
+  color:var(--deep);
+  border:1px solid rgba(61,40,26,.24);
+  border-radius:0;
+  font-family:'Montserrat',sans-serif;
+  font-size:.68rem;
+  font-weight:600;
+  letter-spacing:.3px;
+  line-height:1;
+  cursor:pointer;
+  transition:background .2s,color .2s,border-color .2s;
+}
+.font-box:hover{
+  background:var(--surface);
+  border-color:var(--bar-brown);
+}
+.font-box.is-active{
+  background:var(--bar-brown);
+  color:var(--cream);
+  border-color:var(--bar-brown);
+}
+
+.clock{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding-left:14px;
+  border-left:1px solid var(--line);
+  font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;
+  font-size:.82rem;
+  letter-spacing:.6px;
+  font-variant-numeric:tabular-nums;
+  line-height:1;
+  color:var(--muted);
+  white-space:nowrap;
+}
+.clock svg{
+  width:15px;
+  height:15px;
+  stroke:var(--muted);
+  flex-shrink:0;
+}
+
+.edu-timeline{
+  max-width:1040px;
+  margin:56px auto 44px;
+  padding:0 32px;
+  display:grid;
+  grid-template-columns:repeat(2, minmax(0, 1fr));
+  gap:54px 44px;
+  align-items:start;
+}
+.edu-item{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+  padding-bottom:12px;
+}
+.edu-top-info{
+  width:100%;
+  display:flex;
+  justify-content:center;
+  text-align:center;
+  margin-bottom:14px;
+}
+.edu-frameless-photo{
+  width:100%;
+  height:265px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+  margin-bottom:16px;
+}
+.edu-frameless-photo img{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  object-position:center;
+  display:block;
+  border-radius:0;
+}
+.edu-below-info{
+  width:100%;
+  text-align:center;
+  padding-top:2px;
+}
+.edu-level{
+  display:inline-block;
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:999px;
+  padding:4px 18px;
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;
+  font-size:calc(1.32rem * var(--text-scale));
+  font-weight:700;
+  line-height:1.2;
+  color:var(--bar-brown);
+  margin:0;
+  text-align:center;
+}
+.edu-school{
+  font-family:'Cormorant Garamond',serif;
+  font-style:normal;
+  font-size:calc(1.75rem * var(--text-scale));
+  font-weight:400;
+  letter-spacing:.2px;
+  line-height:1.2;
+  color:var(--deep);
+  margin:0;
+  text-align:center;
+}
+
+/* Separate Dean's List Section */
+.dean-section{
+  width:100%;
+  margin:0 0 88px;
+  padding:12px 0 0;
+  text-align:center;
+}
+.section-divider{
+  width:100%;
+  height:1px;
+  margin:0 0 42px;
+  background:linear-gradient(to right, transparent, rgba(61,40,26,.26) 4%, rgba(61,40,26,.26) 96%, transparent);
+}
+.dean-script{
+  font-family:'Great Vibes',cursive;
+  font-size:clamp(2.6rem,5vw,3.4rem);
+  font-weight:400;
+  line-height:1.05;
+  color:var(--bar-brown);
+  margin:0 0 6px;
+  padding:0 32px;
+  text-align:center;
+}
+.dean-heading{
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;
+  font-size:calc(2.05rem * var(--text-scale));
+  font-weight:600;
+  line-height:1.2;
+  color:var(--deep);
+  margin:0 0 22px;
+  padding:0 32px;
+  text-align:center;
+}
+.dean-photo-frame{
+  width:calc(100% - 64px);
+  max-width:440px;
+  height:260px;
+  margin:0 auto;
+  padding:12px;
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:0;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+}
+.dean-photo-frame img{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  object-position:center;
+  display:block;
+  border-radius:0;
+}
+
+footer{
+  background:var(--bar-brown);
+  color:var(--cream);
+  padding:48px 32px;
+  text-align:center;
+  font-family:'Montserrat',sans-serif;
+  font-size:calc(.82rem * var(--text-scale));
+}
+.foot-in{
+  max-width:900px;
+  margin:0 auto;
+}
+footer p{margin:7px 0}
+.mark{
+  font-family:'Great Vibes',cursive;
+  font-size:2.4rem;
+  line-height:1;
+  margin:0 0 6px;
+  color:#fff;
+}
+.sitemap{
+  list-style:none;
+  padding:0;
+  margin:8px 0 18px;
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:4px 22px;
+}
+footer a{
+  font-weight:600;
+  text-decoration:none;
+  color:#fff;
+}
+footer a:hover{text-decoration:underline}
+.foot-top-line{
+  width:min(540px, 85%);
+  height:1px;
+  margin:0 auto 24px;
+  background:linear-gradient(to right, transparent, rgba(255,253,249,.4) 20%, rgba(255,253,249,.4) 80%, transparent);
+}
+
+@media(max-width:760px){
+  .edu-timeline{
+    grid-template-columns:1fr;
+    gap:40px;
+  }
+}
+@media(max-width:640px){
+  .nav{padding:12px 20px;justify-content:center}
+  .links{gap:16px;justify-content:center}
+  .font-tools,.clock{border-left:none;padding-left:0}
+  .edu-timeline{padding-left:22px;padding-right:22px}
+  .dean-script,.dean-heading{padding-left:22px;padding-right:22px}
+  .dean-section{margin-bottom:72px}
+  .edu-frameless-photo{height:230px}
+  .dean-photo-frame{width:calc(100% - 44px);max-width:340px;height:205px;padding:10px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="notif"><span id="notif" class="notif-track"></span></div>
+
+<header id="top">
+  <div class="nav">
+    <a class="brand" href="index.html" aria-label="Home">NS</a>
+    <nav class="links">
+      <a href="index.html">Home</a>
+      <a href="biodata.html">Biodata</a>
+      <a href="education.html" class="on">Education</a>
+      <a href="experience.html">Experience</a>
+      <a href="family.html">Family</a>
+      <a href="gallery.html">Gallery</a>
+    </nav>
+    <div class="nav-right">
+      <div class="font-tools" aria-label="Text size controls">
+        <button type="button" id="decFont" class="font-box" title="Kecilkan teks">A-</button>
+        <button type="button" id="resetFont" class="font-box is-active" title="Saiz asal">A</button>
+        <button type="button" id="incFont" class="font-box" title="Besarkan teks">A+</button>
+      </div>
+      <div class="clock" aria-label="Current time">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"></circle>
+          <polyline points="12 7 12 12 15.5 14"></polyline>
+        </svg>
+        <span id="clock"></span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="edu-timeline" aria-label="Education Sequence">
+    <!-- 1. TADIKA -->
+    <article class="edu-item">
+      <div class="edu-top-info">
+        <p class="edu-level">Early Childhood</p>
+      </div>
+      <div class="edu-frameless-photo">
+        <img src="tadika 1.jpeg" alt="Tadika Matahari" onerror="tryEduPhoto(this, 'tadika 1', 'tadika1', 'Tadika Matahari')">
+      </div>
+      <div class="edu-below-info">
+        <h2 class="edu-school">Tadika Matahari</h2>
+      </div>
+    </article>
+
+    <!-- 2. SEKOLAH KEBANGSAAN -->
+    <article class="edu-item">
+      <div class="edu-top-info">
+        <p class="edu-level">Primary School</p>
+      </div>
+      <div class="edu-frameless-photo">
+        <img src="sk.jpeg" alt="SJKC Masai" onerror="tryEduPhoto(this, 'sk', 'sk', 'SJKC Masai')">
+      </div>
+      <div class="edu-below-info">
+        <h2 class="edu-school">SJKC Masai</h2>
+      </div>
+    </article>
+
+    <!-- 3. SEKOLAH MENENGAH -->
+    <article class="edu-item">
+      <div class="edu-top-info">
+        <p class="edu-level">Secondary School</p>
+      </div>
+      <div class="edu-frameless-photo">
+        <img src="smk1.jpeg" alt="SMK Pasir Gudang 1" onerror="tryEduPhoto(this, 'smk1', 'smk 1', 'SMK Pasir Gudang 1')">
+      </div>
+      <div class="edu-below-info">
+        <h2 class="edu-school">SMK Pasir Gudang 1</h2>
+      </div>
+    </article>
+
+    <!-- 4. UNIVERSITY -->
+    <article class="edu-item">
+      <div class="edu-top-info">
+        <p class="edu-level">Higher Education</p>
+      </div>
+      <div class="edu-frameless-photo">
+        <img src="uni.jpeg" alt="Universiti Teknologi Mara (UiTM)" onerror="tryEduPhoto(this, 'uni', 'uni', 'Universiti Teknologi Mara (UiTM)')">
+      </div>
+      <div class="edu-below-info">
+        <h2 class="edu-school">Universiti Teknologi Mara (UiTM)</h2>
+      </div>
+    </article>
+  </section>
+
+  <!-- BAHAGIAN BERASINGAN: PENCAPAIAN DEKAN -->
+  <section class="dean-section" aria-label="Dean's List Achievement">
+    <div class="section-divider" aria-hidden="true"></div>
+    <p class="dean-script">Academic Achievement</p>
+    <h2 class="dean-heading">Dean&rsquo;s List Award</h2>
+
+    <div class="dean-photo-frame">
+      <img src="dean list.jpeg" alt="Dean's List Award" onerror="tryDeanPhoto(this)">
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="foot-in">
+    <div class="foot-top-line" aria-hidden="true"></div>
+    <p class="mark">NS</p>
+    <p><a href="#top">&uarr; Back to top</a></p>
+    <p><b>Site Map:</b></p>
+    <ul class="sitemap">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="biodata.html">Biodata</a></li>
+      <li><a href="education.html">Education</a></li>
+      <li><a href="experience.html">Experience</a></li>
+      <li><a href="family.html">Family</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+    </ul>
+    <p>&copy; 2026 <b>Sahira</b>. This website is owned and developed by Nabilah Sahira.</p>
+    <p>Contact: <a href="mailto:nblhsahira@gmail.com">nblhsahira@gmail.com</a></p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var MIN_SCALE = 0.85, MAX_SCALE = 1.35, STEP = 0.1;
+  var scale = Number(localStorage.getItem('ns_text_scale') || 1);
+  var decBtn = document.getElementById('decFont');
+  var resetBtn = document.getElementById('resetFont');
+  var incBtn = document.getElementById('incFont');
+
+  function applyScale(val){
+    scale = Math.min(MAX_SCALE, Math.max(MIN_SCALE, Number(val.toFixed(2))));
+    document.documentElement.style.setProperty('--text-scale', scale);
+    localStorage.setItem('ns_text_scale', scale);
+
+    if(resetBtn) resetBtn.classList.toggle('is-active', Math.abs(scale - 1) < 0.01);
+    if(decBtn) decBtn.classList.toggle('is-active', scale < 0.99);
+    if(incBtn) incBtn.classList.toggle('is-active', scale > 1.01);
+  }
+
+  applyScale(scale);
+  if(decBtn) decBtn.addEventListener('click', function(){ applyScale(scale - STEP); });
+  if(resetBtn) resetBtn.addEventListener('click', function(){ applyScale(1); });
+  if(incBtn) incBtn.addEventListener('click', function(){ applyScale(scale + STEP); });
+})();
+
+function makeEduFallback(label){
+  var svg='<svg xmlns="http://www.w3.org/2000/svg" width="320" height="220" viewBox="0 0 320 220">'
+    +'<rect width="320" height="220" fill="#F4EDE0"/>'
+    +'<text x="160" y="116" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="18" fill="#3D281A">'+label+'</text>'
+    +'</svg>';
+  return 'data:image/svg+xml;charset=UTF-8,'+encodeURIComponent(svg);
+}
+
+function tryEduPhoto(img, primaryBase, altBase, label){
+  var candidates=[
+    primaryBase+'.jpeg',
+    primaryBase+'.jpg',
+    primaryBase+'.JPG',
+    primaryBase+'.JPEG',
+    primaryBase+'.png',
+    primaryBase+'.PNG',
+    primaryBase+'.webp',
+    altBase+'.jpeg',
+    altBase+'.jpg',
+    altBase+'.JPG',
+    altBase+'.png',
+    altBase+'.webp'
+  ];
+  var idx=Number(img.dataset.pIdx||0)+1;
+  img.dataset.pIdx=idx;
+  if(idx<candidates.length){
+    img.src=candidates[idx];
+  }else if(!img.dataset.done){
+    img.dataset.done='1';
+    img.src=makeEduFallback(label);
+  }
+}
+
+function tryDeanPhoto(img){
+  var bases=['dean list','dean list.jpeg','dean list.jpg','dean list.png','deanlist','dean','dean1','dean 1','dekan','award'];
+  var exts=['.jpeg','.jpg','.JPG','.JPEG','.png','.PNG','.webp',''];
+  var list=[];
+  bases.forEach(function(b){
+    exts.forEach(function(e){
+      var candidate = b.indexOf('.') !== -1 && e === '' ? b : (b.indexOf('.') === -1 && e !== '' ? b + e : '');
+      if(candidate && list.indexOf(candidate) === -1){
+        list.push(candidate);
+      }
+    });
+  });
+  var idx=Number(img.dataset.pIdx||0)+1;
+  img.dataset.pIdx=idx;
+  if(idx<list.length){
+    img.src=list[idx];
+  }else if(!img.dataset.done){
+    img.dataset.done='1';
+    img.src=makeEduFallback("Dean's List Award");
+  }
+}
+
+function tick(){document.getElementById('clock').textContent=new Date().toLocaleTimeString('en-GB')}
+tick();setInterval(tick,1000);
+var h=new Date().getHours(),n=document.getElementById('notif');
+n.textContent=(h<12?'Good morning':h<19?'Good afternoon':'Good evening')+'! Welcome to my website';
+</script>
+
+</body>
+</html>
