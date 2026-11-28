@@ -527,10 +527,12 @@ function populateTrack(){
 populateTrack();
 
 var famAudioReadySrc = '';
+
 function initFamilyAudioSource(cb){
   var candidates = [
-    'audio.mp4','audio.m4a','audio.mp3','audio.ogg','audio.wav','audio.mp4.mp4','audio',
-    'family.mp3','family.m4a','family.ogg','family.wav','music.mp3','song.mp3','bgm.mp3'
+    'audio.mp4','audio','audio.m4a','audio.mp3','audio.MP4','audio.M4A','audio.MP3','audio.ogg','audio.wav','audio.mp4.mp4',
+    'family.mp4','family.mp3','family.m4a','family.ogg','family.wav',
+    'music.mp3','song.mp3','bgm.mp3'
   ];
   var audioEl = document.getElementById('famBgAudio');
   if(!audioEl) return;
@@ -540,8 +542,9 @@ function initFamilyAudioSource(cb){
       if(cb) cb(false);
       return;
     }
-    var probe = document.createElement('audio');
+    var probe = document.createElement('video');
     probe.preload = 'metadata';
+    probe.muted = true;
     probe.onloadedmetadata = function(){
       famAudioReadySrc = candidates[i];
       audioEl.src = famAudioReadySrc;
@@ -567,6 +570,7 @@ function toggleFamilyAudio(){
 
   function playNow(){
     audioEl.muted = false;
+    audioEl.volume = 1;
     audioEl.play().then(function(){
       updateFamilyAudioUI(true);
     }).catch(function(){});
