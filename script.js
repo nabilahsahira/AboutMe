@@ -40,32 +40,15 @@ function tryNsExt(img){
   }
 }
 
-function tick(){var c=document.getElementById('clock');if(c)c.textContent=new Date().toLocaleTimeString('en-GB')}
-tick();setInterval(tick,1000);
+function tick(){
+  var c=document.getElementById('clock');
+  if(c)c.textContent=new Date().toLocaleTimeString('en-GB');
+}
+tick();
+setInterval(tick,1000);
+
 var h=new Date().getHours(),n=document.getElementById('notif');
 if(n)n.textContent=(h<12?'Good morning':h<19?'Good afternoon':'Good evening')+'! Welcome to my website';
-
-try {
-  var MIN_SCALE = 0.85, MAX_SCALE = 1.35, STEP = 0.1;
-  var scale = Number(localStorage.getItem('ns_text_scale') || 1);
-  var decBtn = document.getElementById('decFont');
-  var resetBtn = document.getElementById('resetFont');
-  var incBtn = document.getElementById('incFont');
-
-  function applyScale(val){
-    scale = Math.min(MAX_SCALE, Math.max(MIN_SCALE, Number(val.toFixed(2))));
-    document.documentElement.style.setProperty('--text-scale', scale);
-    localStorage.setItem('ns_text_scale', scale);
-    if(resetBtn) resetBtn.classList.toggle('is-active', Math.abs(scale - 1) < 0.01);
-    if(decBtn) decBtn.classList.toggle('is-active', scale < 0.99);
-    if(incBtn) incBtn.classList.toggle('is-active', scale > 1.01);
-  }
-
-  applyScale(scale);
-  if(decBtn) decBtn.addEventListener('click', function(){ applyScale(scale - STEP); });
-  if(resetBtn) resetBtn.addEventListener('click', function(){ applyScale(1); });
-  if(incBtn) incBtn.addEventListener('click', function(){ applyScale(scale + STEP); });
-} catch (err) {}
 
 var ns3Candidates=[
   'NS 3.jpeg','NS 3.jpg','NS 3.JPG','NS 3.JPEG','NS 3.png','NS 3.jpg.jpg',
@@ -100,7 +83,11 @@ function tryIcecreamExt(img){
   img.dataset.iceIdx=idx;
   if(idx<icecreamCandidates.length){
     img.src=icecreamCandidates[idx];
-  }else if(!img.dat
+  }else if(!img.dataset.done){
+    img.dataset.done='1';
+    img.src=makeVintagePlaceholder('Ice Cream');
+  }
+}
 
 function makeEduFallback(label){
   var svg='<svg xmlns="http://www.w3.org/2000/svg" width="320" height="220" viewBox="0 0 320 220">'
@@ -192,11 +179,11 @@ var FAM_SEQUENCE=[
   {key:'family5', label:'Family 05'},
   {key:'family6', label:'Family 06'}
 ];
-var EXTS=['.jpeg','.jpg','.JPG','.JPEG','.jpg.jpg','.png','.webp'];
+var FAM_EXTS=['.jpeg','.jpg','.JPG','.JPEG','.jpg.jpg','.png','.webp'];
 
 function buildCandidatesForKey(key){
   var list=[];
-  EXTS.forEach(function(ext){
+  FAM_EXTS.forEach(function(ext){
     list.push(key+ext);
     list.push(key.replace(/(\d+)$/,' $1')+ext);
   });
@@ -316,11 +303,11 @@ for(var i=1;i<=15;i++){
   var num=i<10?'0'+i:String(i);
   GALLERY_ITEMS.push({key:'gallery'+i, alt:'Photo '+num});
 }
-var EXTS=['.jpeg','.jpg','.JPG','.JPEG','.png','.webp','.jpg.jpg'];
+var GALLERY_EXTS=['.jpeg','.jpg','.JPG','.JPEG','.png','.webp','.jpg.jpg'];
 
 function buildGalleryCandidates(key){
   var list=[];
-  EXTS.forEach(function(ext){
+  GALLERY_EXTS.forEach(function(ext){
     list.push(key+ext);
     list.push(key.replace(/(\d+)$/,' $1')+ext);
     list.push('images/'+key+ext);
@@ -356,4 +343,3 @@ function renderGallery(){
   grid.innerHTML=html;
 }
 
-renderGallery();
