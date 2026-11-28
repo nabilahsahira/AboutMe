@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Nabilah Sahira">
+<title>Home | Portfolio &amp; Resume of Nabilah Sahira</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Great+Vibes&family=Montserrat:wght@400;500;600&family=Parisienne&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+:root{
+  --bg:#FAF5EC;
+  --mist:#F4EFE6;
+  --sand:#E8DFD1;
+  --ink:#5C4332;
+  --deep:#4A3527;
+  --maroon-dark:#7D5A44;
+  --soft:#8A6D5B;
+  --gold-light:#FBF7F2;
+  --line:rgba(92,67,50,.22);
+  --text-scale:1;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:'Cormorant Garamond',serif;
+  font-size:calc(16px * var(--text-scale));
+  line-height:1.7;
+  overflow-x:hidden;
+}
+a{color:inherit}
+
+/* Top Greeting Marquee */
+.notif{
+  background:var(--maroon-dark);
+  color:var(--gold-light);
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;
+  font-size:calc(1.05rem * var(--text-scale));
+  padding:7px 0;
+  overflow:hidden;
+  white-space:nowrap;
+}
+.notif-track{
+  display:inline-block;
+  padding-left:100%;
+  animation:marquee 18s linear infinite;
+}
+.notif:hover .notif-track{animation-play-state:paused}
+@keyframes marquee{
+  0%{transform:translateX(0)}
+  100%{transform:translateX(-100%)}
+}
+
+/* Header & Navigation */
+header{
+  position:sticky;
+  top:0;
+  z-index:50;
+  background:rgba(250,245,236,.96);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.nav{
+  max-width:1280px;
+  margin:0 auto;
+  padding:14px 36px;
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+}
+.brand{
+  font-family:'Great Vibes',cursive;
+  font-size:2.3rem;
+  line-height:1;
+  text-decoration:none;
+  color:var(--deep);
+}
+.links{
+  display:flex;
+  flex-wrap:wrap;
+  gap:24px;
+}
+.links a{
+  text-decoration:none;
+  font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:.76rem;
+  font-weight:500;
+  letter-spacing:.5px;
+  padding:4px 0;
+  border-bottom:1.5px solid transparent;
+  color:var(--deep);
+  transition:border-color .25s,color .25s;
+}
+.links a:hover{
+  border-color:var(--deep);
+  color:var(--maroon-dark);
+}
+.links a.on{
+  border-color:var(--deep);
+  font-weight:600;
+}
+
+.nav-right{
+  display:inline-flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:14px;
+}
+
+/* Boxed A- A A+ Controls */
+.font-tools{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding-left:14px;
+  border-left:1px solid var(--line);
+}
+.font-box{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-width:30px;
+  height:26px;
+  padding:0 7px;
+  background:var(--gold-light);
+  color:var(--deep);
+  border:1px solid rgba(92,67,50,.25);
+  border-radius:0;
+  font-family:'Montserrat',sans-serif;
+  font-size:.68rem;
+  font-weight:600;
+  letter-spacing:.3px;
+  line-height:1;
+  cursor:pointer;
+  transition:background .2s,color .2s,border-color .2s;
+}
+.font-box:hover{
+  background:var(--mist);
+  border-color:var(--maroon-dark);
+}
+.font-box.is-active{
+  background:var(--maroon-dark);
+  color:var(--gold-light);
+  border-color:var(--maroon-dark);
+}
+
+.clock{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding-left:14px;
+  border-left:1px solid var(--line);
+  font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;
+  font-size:.82rem;
+  letter-spacing:.6px;
+  font-variant-numeric:tabular-nums;
+  line-height:1;
+  color:var(--soft);
+  white-space:nowrap;
+}
+.clock svg{
+  width:15px;
+  height:15px;
+  stroke:var(--soft);
+  flex-shrink:0;
+}
+
+/* Hero Band */
+.hero-band{
+  width:100%;
+  background:#E8DFD1 !important;
+  border-bottom:1px solid var(--line);
+  padding:52px 36px;
+}
+.hero-in{
+  max-width:1120px;
+  margin:0 auto;
+  display:grid;
+  grid-template-columns:1.15fr minmax(240px, 320px);
+  gap:44px;
+  align-items:center;
+}
+.hero-title{
+  font-family:'Great Vibes',cursive;
+  font-weight:400;
+  font-size:clamp(3.4rem,6.5vw,5.2rem);
+  line-height:1.05;
+  color:var(--deep);
+  margin:0 0 8px;
+}
+.hero-sub{
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;
+  font-size:calc(clamp(1.05rem,1.8vw,1.3rem) * var(--text-scale));
+  line-height:1.4;
+  color:var(--soft);
+  margin:0;
+}
+.hero-cta-wrap{
+  margin-top:22px;
+}
+.hero-cta-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:10px 22px;
+  background:var(--maroon-dark);
+  color:var(--gold-light);
+  border:1px solid var(--maroon-dark);
+  border-radius:999px;
+  text-decoration:none;
+  font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:calc(.72rem * var(--text-scale));
+  font-weight:600;
+  letter-spacing:1.1px;
+  text-transform:uppercase;
+  transition:background .22s ease,color .22s ease,transform .22s ease,border-color .22s ease;
+}
+.hero-cta-btn:hover{
+  background:var(--deep);
+  border-color:var(--deep);
+  color:#fff;
+  transform:translateY(-1px);
+}
+.arch-frame{
+  position:relative;
+  width:100%;
+  aspect-ratio:4 / 5;
+  max-height:380px;
+  background:var(--mist);
+  border:1px solid rgba(92,67,50,.25);
+  border-radius:160px 160px 14px 14px;
+  overflow:hidden;
+  box-shadow:0 12px 26px rgba(58,39,27,.12);
+}
+.arch-frame img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center top;
+  display:block;
+}
+
+/* Explore About Me Band */
+.explore-band{
+  width:100%;
+  background:var(--bg);
+  padding:54px 36px 72px;
+}
+.explore-in{
+  max-width:1120px;
+  margin:0 auto;
+}
+.explore-head{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:14px;
+  padding-bottom:10px;
+  margin-bottom:32px;
+  border-bottom:1px solid var(--line);
+}
+.explore-title{
+  font-family:'Parisienne',cursive;
+  font-weight:400;
+  font-size:clamp(2.5rem,4.5vw,3.5rem);
+  line-height:1.05;
+  color:var(--deep);
+  margin:0;
+}
+.explore-note{
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;
+  font-size:calc(1.05rem * var(--text-scale));
+  color:var(--soft);
+  margin:0;
+}
+
+.card-grid{
+  display:grid;
+  grid-template-columns:repeat(3, minmax(0, 1fr));
+  gap:28px 36px;
+}
+.info-card{
+  padding:6px 0 18px;
+  border-bottom:1px solid var(--line);
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  gap:16px;
+  transition:transform .2s ease, border-color .2s ease;
+}
+.info-card:hover{
+  transform:translateY(-2px);
+  border-bottom-color:var(--deep);
+}
+.info-card h3{
+  font-family:'Cormorant Garamond',serif;
+  font-size:calc(1.45rem * var(--text-scale));
+  font-weight:500;
+  line-height:1.25;
+  color:var(--deep);
+  margin:0 0 6px;
+}
+.info-card p{
+  font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:calc(.76rem * var(--text-scale));
+  line-height:1.6;
+  color:var(--soft);
+  margin:0;
+}
+.read-more{
+  font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:.66rem;
+  font-weight:600;
+  letter-spacing:1.2px;
+  text-transform:uppercase;
+  color:var(--deep);
+  text-decoration:none;
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+}
+.read-more:hover{
+  color:var(--maroon-dark);
+  text-decoration:underline;
+}
+
+/* Footer */
+footer{
+  background:var(--maroon-dark);
+  color:var(--gold-light);
+  padding:48px 32px;
+  text-align:center;
+  font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:calc(.82rem * var(--text-scale));
+}
+.foot-in{
+  max-width:900px;
+  margin:0 auto;
+}
+.foot-top-line{
+  width:min(540px, 85%);
+  height:1px;
+  margin:0 auto 22px;
+  background:linear-gradient(to right, transparent, rgba(251,247,242,.42) 20%, rgba(251,247,242,.42) 80%, transparent);
+}
+footer p{margin:7px 0}
+.mark{
+  font-family:'Great Vibes',cursive;
+  font-size:2.4rem;
+  line-height:1;
+  margin:0 0 6px;
+  color:#fff;
+}
+.sitemap{
+  list-style:none;
+  padding:0;
+  margin:8px 0 18px;
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:4px 22px;
+}
+footer a{
+  font-weight:600;
+  text-decoration:none;
+  color:#fff;
+}
+footer a:hover{text-decoration:underline}
+
+@media(max-width:920px){
+  .hero-in{
+    grid-template-columns:1fr;
+    gap:28px;
+    text-align:center;
+  }
+  .hero-cta-wrap{
+    justify-content:center;
+  }
+  .arch-frame{
+    max-width:270px;
+    max-height:none;
+    margin:0 auto;
+  }
+  .card-grid{
+    grid-template-columns:repeat(2, minmax(0, 1fr));
+  }
+}
+@media(max-width:640px){
+  .nav{padding:12px 20px;justify-content:center}
+  .links{gap:16px;justify-content:center}
+  .font-tools,.clock{border-left:none;padding-left:0}
+  .hero-band{padding:36px 20px}
+  .explore-band{padding:36px 20px 56px}
+  .card-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+
+<div class="notif"><span id="notif" class="notif-track"></span></div>
+
+<header id="top">
+  <div class="nav">
+    <a class="brand" href="index.html" aria-label="Home">NS</a>
+    <nav class="links">
+      <a href="index.html" class="on">Home</a>
+      <a href="biodata.html">Biodata</a>
+      <a href="education.html">Education</a>
+      <a href="experience.html">Experience</a>
+      <a href="family.html">Family</a>
+      <a href="gallery.html">Gallery</a>
+    </nav>
+    <div class="nav-right">
+      <div class="font-tools" aria-label="Text size controls">
+        <button type="button" id="decFont" class="font-box" title="Kecilkan teks">A-</button>
+        <button type="button" id="resetFont" class="font-box is-active" title="Saiz asal">A</button>
+        <button type="button" id="incFont" class="font-box" title="Besarkan teks">A+</button>
+      </div>
+      <div class="clock" aria-label="Current time">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"></circle>
+          <polyline points="12 7 12 12 15.5 14"></polyline>
+        </svg>
+        <span id="clock"></span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero-band">
+    <div class="hero-in">
+      <div>
+        <h1 class="hero-title">Nabilah Sahira</h1>
+        <p class="hero-sub">Student at Universiti Teknologi MARA</p>
+        <div class="hero-cta-wrap">
+          <a class="hero-cta-btn" href="biodata.html">Get to Know Me &rsaquo;</a>
+        </div>
+      </div>
+      <div class="arch-frame">
+        <img src="NS 1.jpeg" alt="" onerror="tryNsExt(this)">
+      </div>
+    </div>
+  </section>
+
+  <section class="explore-band">
+    <div class="explore-in">
+      <div class="explore-head">
+        <h2 class="explore-title">Explore About Me</h2>
+        <p class="explore-note">Every chapter of my story in one place.</p>
+      </div>
+
+      <div class="card-grid">
+        <article class="info-card">
+          <div>
+            <h3>Biodata</h3>
+            <p>Key details, and favourite tracks on repeat.</p>
+          </div>
+          <a class="read-more" href="biodata.html">READ MORE &rsaquo;</a>
+        </article>
+
+        <article class="info-card">
+          <div>
+            <h3>Education</h3>
+            <p>My academic milestones from primary school and secondary school to university.</p>
+          </div>
+          <a class="read-more" href="education.html">READ MORE &rsaquo;</a>
+        </article>
+
+        <article class="info-card">
+          <div>
+            <h3>Experience</h3>
+            <p>Practical learning along the way.</p>
+          </div>
+          <a class="read-more" href="experience.html">READ MORE &rsaquo;</a>
+        </article>
+
+        <article class="info-card">
+          <div>
+            <h3>Family</h3>
+            <p>Potret and the loved ones who anchor my days and support me.</p>
+          </div>
+          <a class="read-more" href="family.html">READ MORE &rsaquo;</a>
+        </article>
+
+        <article class="info-card">
+          <div>
+            <h3>Gallery</h3>
+            <p>A quiet collection of favourite frames.</p>
+          </div>
+          <a class="read-more" href="gallery.html">READ MORE &rsaquo;</a>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="foot-in">
+    <div class="foot-top-line" aria-hidden="true"></div>
+    <p class="mark">NS</p>
+    <p><a href="#top">&uarr; Back to top</a></p>
+    <p><b>Site Map:</b></p>
+    <ul class="sitemap">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="biodata.html">Biodata</a></li>
+      <li><a href="education.html">Education</a></li>
+      <li><a href="experience.html">Experience</a></li>
+      <li><a href="family.html">Family</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+    </ul>
+    <p>&copy; 2026 <b>Sahira</b>. This website is owned and developed by Nabilah Sahira.</p>
+    <p>Contact: <a href="mailto:nblhsahira@gmail.com">nblhsahira@gmail.com</a></p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var MIN_SCALE = 0.85, MAX_SCALE = 1.35, STEP = 0.1;
+  var scale = Number(localStorage.getItem('ns_text_scale') || 1);
+  var decBtn = document.getElementById('decFont');
+  var resetBtn = document.getElementById('resetFont');
+  var incBtn = document.getElementById('incFont');
+
+  function applyScale(val){
+    scale = Math.min(MAX_SCALE, Math.max(MIN_SCALE, Number(val.toFixed(2))));
+    document.documentElement.style.setProperty('--text-scale', scale);
+    localStorage.setItem('ns_text_scale', scale);
+
+    if(resetBtn) resetBtn.classList.toggle('is-active', Math.abs(scale - 1) < 0.01);
+    if(decBtn) decBtn.classList.toggle('is-active', scale < 0.99);
+    if(incBtn) incBtn.classList.toggle('is-active', scale > 1.01);
+  }
+
+  applyScale(scale);
+  if(decBtn) decBtn.addEventListener('click', function(){ applyScale(scale - STEP); });
+  if(resetBtn) resetBtn.addEventListener('click', function(){ applyScale(1); });
+  if(incBtn) incBtn.addEventListener('click', function(){ applyScale(scale + STEP); });
+})();
+
+var nsCandidates=[
+  'NS 1','NS 1.jpeg','NS 1.jpg','NS 1.JPG','NS 1.JPEG','NS 1.png','NS 1.webp','NS 1.jpg.jpg',
+  'ns 1','ns 1.jpeg','ns 1.jpg','ns 1.JPG','ns 1.JPEG','ns 1.png','ns 1.webp','ns 1.jpg.jpg',
+  'NS1','NS1.jpeg','NS1.jpg','NS1.JPG','NS1.JPEG','NS1.png','NS1.webp','NS1.jpg.jpg',
+  'ns1','ns1.jpeg','ns1.jpg','ns1.JPG','ns1.JPEG','ns1.png','ns1.webp','ns1.jpg.jpg',
+  'ns_1.jpeg','ns_1.jpg','ns_1.png','ns-1.jpeg','ns-1.jpg','ns-1.png',
+  'images/NS 1.jpeg','images/NS 1.jpg','images/NS1.jpg','images/ns1.jpg',
+  'gallery/NS 1.jpeg','gallery/NS 1.jpg','gallery/NS1.jpg','gallery/ns1.jpg'
+];
+function tryNsExt(img){
+  var idx=Number(img.dataset.nsIdx||0)+1;
+  img.dataset.nsIdx=idx;
+  if(idx<nsCandidates.length){
+    img.src=nsCandidates[idx];
+  } else {
+    img.style.display='none';
+  }
+}
+function tick(){document.getElementById('clock').textContent=new Date().toLocaleTimeString('en-GB')}
+tick();setInterval(tick,1000);
+var h=new Date().getHours(),n=document.getElementById('notif');
+n.textContent=(h<12?'Good morning':h<19?'Good afternoon':'Good evening')+'! Welcome to my website';
+</script>
+
+</body>
+</html>

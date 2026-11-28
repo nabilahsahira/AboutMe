@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Nabilah Sahira">
+<title>Family | Portfolio &amp; Resume of Nabilah Sahira</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Great+Vibes&family=Montserrat:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+
+<style>
+:root{
+  --ivory:#F7F2EB;
+  --mist:#EAE0D5;
+  --sand:#DECBB8;
+  --ink:#5C4332;
+  --deep:#4A3527;
+  --maroon-dark:#7A5C48;
+  --soft:#8A6D5B;
+  --gold-light:#FBF7F2;
+  --line:rgba(92,67,50,.18);
+  --text-scale:1;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--ivory);
+  color:var(--ink);
+  font-family:'Cormorant Garamond',serif;
+  font-size:calc(16px * var(--text-scale));
+  line-height:1.8;
+  overflow-x:hidden;
+}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--deep);outline-offset:4px}
+
+.notif{
+  background:var(--maroon-dark);
+  color:var(--gold-light);
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;
+  font-size:calc(1.1rem * var(--text-scale));
+  padding:8px 0;
+  overflow:hidden;
+  white-space:nowrap;
+}
+.notif-track{
+  display:inline-block;
+  padding-left:100%;
+  animation:marquee 16s linear infinite;
+}
+.notif:hover .notif-track{animation-play-state:paused}
+@keyframes marquee{
+  0%{transform:translateX(0)}
+  100%{transform:translateX(-100%)}
+}
+header{
+  position:sticky;
+  top:0;
+  z-index:50;
+  background:rgba(247,242,235,.96);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.nav{
+  max-width:1280px;
+  margin:0 auto;
+  padding:14px 36px;
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+}
+.brand{
+  font-family:'Great Vibes',cursive;
+  font-size:2.2rem;
+  line-height:1;
+  text-decoration:none;
+  color:var(--deep);
+}
+.links{
+  display:flex;
+  flex-wrap:wrap;
+  gap:26px;
+}
+.links a{
+  text-decoration:none;
+  font-family:'Montserrat',sans-serif;
+  font-size:.82rem;
+  font-weight:500;
+  letter-spacing:.4px;
+  padding:4px 0;
+  border-bottom:1.5px solid transparent;
+  color:var(--deep);
+  transition:border-color .25s,color .25s;
+}
+.links a:hover{
+  border-color:var(--deep);
+  color:var(--maroon-dark);
+}
+.links a.on{
+  border-color:var(--deep);
+  font-weight:600;
+}
+
+.nav-right{
+  display:inline-flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:14px;
+}
+
+.font-tools{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding-left:14px;
+  border-left:1px solid var(--line);
+}
+.font-box{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-width:30px;
+  height:26px;
+  padding:0 7px;
+  background:var(--gold-light);
+  color:var(--deep);
+  border:1px solid rgba(92,67,50,.25);
+  border-radius:0;
+  font-family:'Montserrat',sans-serif;
+  font-size:.68rem;
+  font-weight:600;
+  letter-spacing:.3px;
+  line-height:1;
+  cursor:pointer;
+  transition:background .2s,color .2s,border-color .2s;
+}
+.font-box:hover{
+  background:var(--mist);
+  border-color:var(--maroon-dark);
+}
+.font-box.is-active{
+  background:var(--maroon-dark);
+  color:var(--gold-light);
+  border-color:var(--maroon-dark);
+}
+
+.clock{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding-left:14px;
+  border-left:1px solid var(--line);
+  font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;
+  font-size:.84rem;
+  letter-spacing:.8px;
+  font-variant-numeric:tabular-nums;
+  line-height:1;
+  color:var(--soft);
+  white-space:nowrap;
+}
+.clock svg{
+  width:15px;
+  height:15px;
+  stroke:var(--soft);
+  flex-shrink:0;
+}
+footer{
+  background:var(--maroon-dark);
+  color:var(--gold-light);
+  padding:48px 36px 56px;
+  text-align:center;
+  font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:calc(.85rem * var(--text-scale));
+}
+.foot-in{max-width:900px;margin:0 auto}
+.foot-top-line{
+  width:min(540px, 85%);
+  height:1px;
+  margin:0 auto 24px;
+  background:linear-gradient(to right, transparent, rgba(255,253,249,.42) 20%, rgba(255,253,249,.42) 80%, transparent);
+}
+footer p{margin:8px 0}
+.mark{
+  font-family:'Great Vibes',cursive;
+  font-size:2.6rem;
+  line-height:1;
+  margin:0 0 6px;
+  color:#fff;
+}
+.sitemap{
+  list-style:none;
+  padding:0;
+  margin:10px 0 22px;
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:4px 26px;
+}
+footer a{
+  font-weight:600;
+  text-decoration:none;
+  color:#fff;
+}
+footer a:hover{text-decoration:underline}
+
+.fam-split-band{
+  width:100%;
+  min-height:600px;
+  display:grid;
+  grid-template-columns:minmax(0, 1fr) minmax(0, 1fr);
+  align-items:stretch;
+  background:var(--ivory);
+}
+
+.fam-left-copy{
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  padding:64px clamp(32px, 6vw, 92px);
+  background:var(--ivory);
+}
+.fam-eyebrow{
+  font-family:'Great Vibes',cursive;
+  font-weight:400;
+  font-size:clamp(3rem, 5vw, 4.1rem);
+  letter-spacing:.5px;
+  color:var(--deep);
+  margin:0 0 18px;
+  line-height:1.12;
+}
+.fam-body{
+  font-family:'Cormorant Garamond',serif;
+  font-size:calc(1.3rem * var(--text-scale));
+  line-height:1.78;
+  color:var(--ink);
+  margin:0;
+  max-width:46ch;
+}
+.fam-body strong{
+  font-weight:600;
+  font-style:italic;
+  color:var(--deep);
+}
+
+.fam-audio-controls{
+  margin-top:24px;
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+}
+.fam-sound-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:8px 16px;
+  background:var(--mist);
+  color:var(--deep);
+  border:1px solid rgba(92,67,50,.32);
+  border-radius:999px;
+  font-family:'Montserrat',sans-serif;
+  font-size:.72rem;
+  font-weight:600;
+  letter-spacing:.5px;
+  cursor:pointer;
+  transition:background .2s,color .2s,border-color .2s;
+}
+.fam-sound-btn:hover{
+  background:var(--maroon-dark);
+  color:var(--gold-light);
+  border-color:var(--maroon-dark);
+}
+
+.fam-right-media{
+  position:relative;
+  height:600px;
+  overflow:hidden;
+  background:#EFE7DC;
+  border-left:1px solid var(--line);
+  cursor:default;
+  user-select:none;
+}
+.fam-scroll-track{
+  display:flex;
+  flex-direction:column;
+  animation:famOrderedDown 36s linear infinite;
+  will-change:transform;
+}
+
+@keyframes famOrderedDown{
+  0%{transform:translateY(0%)}
+  100%{transform:translateY(-50%)}
+}
+
+.fam-slide-item{
+  width:100%;
+  height:420px;
+  flex-shrink:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:24px 48px;
+  pointer-events:none;
+}
+.fam-slide-item img{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  object-position:center top;
+  border-radius:8px;
+  display:block;
+  pointer-events:none;
+  user-select:none;
+  -webkit-user-drag:none;
+}
+
+@media(max-width:920px){
+  .fam-split-band{
+    grid-template-columns:1fr;
+    min-height:auto;
+  }
+  .fam-left-copy{
+    padding:48px 24px 40px;
+  }
+  .fam-right-media{
+    border-left:none;
+    border-top:1px solid var(--line);
+    height:420px;
+  }
+  .fam-slide-item{
+    height:340px;
+    padding:20px 32px;
+  }
+}
+@media(max-width:640px){
+  .nav{padding:12px 20px;justify-content:center}
+  .links{gap:16px;justify-content:center}
+  .font-tools,.clock{border-left:none;padding-left:0}
+  .fam-right-media{
+    height:340px;
+  }
+  .fam-slide-item{
+    height:290px;
+    padding:16px 20px;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+  .notif-track{padding-left:0;display:block;text-align:center}
+}
+</style>
+</head>
+
+<body>
+
+<div class="notif"><span id="notif" class="notif-track"></span></div>
+
+<header id="top">
+  <div class="nav">
+    <a class="brand" href="index.html" aria-label="Home">NS</a>
+    <nav class="links">
+      <a href="index.html">Home</a>
+      <a href="biodata.html">Biodata</a>
+      <a href="education.html">Education</a>
+      <a href="experience.html">Experience</a>
+      <a href="family.html" class="on">Family</a>
+      <a href="gallery.html">Gallery</a>
+    </nav>
+    <div class="nav-right">
+      <div class="font-tools" aria-label="Text size controls">
+        <button type="button" id="decFont" class="font-box" title="Kecilkan teks">A-</button>
+        <button type="button" id="resetFont" class="font-box is-active" title="Saiz asal">A</button>
+        <button type="button" id="incFont" class="font-box" title="Besarkan teks">A+</button>
+      </div>
+      <div class="clock" aria-label="Current time">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><polyline points="12 7 12 12 15.5 14"></polyline></svg>
+        <span id="clock"></span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="fam-split-band" aria-label="My Family">
+    <div class="fam-left-copy">
+      <h1 class="fam-eyebrow">From Home, With Love</h1>
+      <p class="fam-body">
+        Every milestone I reach begins with <strong>unconditional prayers, gentle guidance, and quiet warmth</strong> from my family. Through busy study days and full schedules, home remains the steady anchor that keeps me grounded.
+      </p>
+
+      <div class="fam-audio-controls">
+        <button type="button" id="famSoundBtn" class="fam-sound-btn" onclick="toggleFamilyAudio()">Play Sound</button>
+      </div>
+      <audio id="famBgAudio" loop playsinline preload="auto"></audio>
+    </div>
+
+    <div class="fam-right-media" aria-label="Family photos auto-scroll">
+      <div class="fam-scroll-track" id="famScrollTrack"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="foot-in">
+    <div class="foot-top-line" aria-hidden="true"></div>
+    <p class="mark">NS</p>
+    <p><a href="#top">&uarr; Back to top</a></p>
+    <p><b>Site Map:</b></p>
+    <ul class="sitemap">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="biodata.html">Biodata</a></li>
+      <li><a href="education.html">Education</a></li>
+      <li><a href="experience.html">Experience</a></li>
+      <li><a href="family.html">Family</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+    </ul>
+    <p>&copy; 2026 <b>Sahira</b>. This website is owned and developed by Nabilah Sahira.</p>
+    <p>Contact: <a href="mailto:nblhsahira@gmail.com">nblhsahira@gmail.com</a></p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var MIN_SCALE = 0.85, MAX_SCALE = 1.35, STEP = 0.1;
+  var scale = Number(localStorage.getItem('ns_text_scale') || 1);
+  var decBtn = document.getElementById('decFont');
+  var resetBtn = document.getElementById('resetFont');
+  var incBtn = document.getElementById('incFont');
+
+  function applyScale(val){
+    scale = Math.min(MAX_SCALE, Math.max(MIN_SCALE, Number(val.toFixed(2))));
+    document.documentElement.style.setProperty('--text-scale', scale);
+    localStorage.setItem('ns_text_scale', scale);
+
+    if(resetBtn) resetBtn.classList.toggle('is-active', Math.abs(scale - 1) < 0.01);
+    if(decBtn) decBtn.classList.toggle('is-active', scale < 0.99);
+    if(incBtn) incBtn.classList.toggle('is-active', scale > 1.01);
+  }
+
+  applyScale(scale);
+  if(decBtn) decBtn.addEventListener('click', function(){ applyScale(scale - STEP); });
+  if(resetBtn) resetBtn.addEventListener('click', function(){ applyScale(1); });
+  if(incBtn) incBtn.addEventListener('click', function(){ applyScale(scale + STEP); });
+})();
+
+var FAM_SEQUENCE=[
+  {key:'family1', label:'Family 01'},
+  {key:'family2', label:'Family 02'},
+  {key:'family3', label:'Family 03'},
+  {key:'family4', label:'Family 04'},
+  {key:'family5', label:'Family 05'},
+  {key:'family6', label:'Family 06'}
+];
+var EXTS=['.jpeg','.jpg','.JPG','.JPEG','.jpg.jpg','.png','.webp'];
+
+function buildCandidatesForKey(key){
+  var numMatch=key.match(/(\d+)$/);
+  var num=numMatch?numMatch[1]:'';
+  var padded=num && num.length===1?'0'+num:num;
+  var variants=[
+    key,
+    key.toUpperCase(),
+    key.replace(/(\d+)$/,' $1'),
+    key.replace(/(\d+)$/,' $1').toUpperCase()
+  ];
+  if(num && padded){
+    variants.push('family'+padded);
+    variants.push('family '+padded);
+    variants.push('FAMILY '+padded);
+  }
+  var folders=['','images/','gallery/'];
+  var list=[];
+  folders.forEach(function(dir){
+    variants.forEach(function(name){
+      EXTS.forEach(function(ext){
+        var candidate=dir+name+ext;
+        if(list.indexOf(candidate)===-1){
+          list.push(candidate);
+        }
+      });
+    });
+  });
+  return list;
+}
+
+function makeFallbackSvg(label){
+  var svg='<svg xmlns="http://www.w3.org/2000/svg" width="480" height="560" viewBox="0 0 480 560">'
+    +'<rect width="480" height="560" fill="#EAE0D5"/>'
+    +'<rect x="24" y="24" width="432" height="512" fill="none" stroke="#5C4332" stroke-width="2" stroke-dasharray="6 5"/>'
+    +'<text x="240" y="268" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="26" fill="#4A3527">'+label+'</text>'
+    +'<text x="240" y="302" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" letter-spacing="2" fill="#8A6D5B">ADD '+label.toUpperCase()+' PHOTO IN FOLDER</text>'
+    +'</svg>';
+  return 'data:image/svg+xml;charset=UTF-8,'+encodeURIComponent(svg);
+}
+
+function cycleImg(img){
+  var list=(img.dataset.candidates||'').split(',').filter(Boolean);
+  var idx=Number(img.dataset.idx||0)+1;
+  img.dataset.idx=idx;
+  if(idx<list.length){
+    img.src=list[idx].trim();
+  }else if(!img.dataset.svg){
+    img.dataset.svg='1';
+    img.src=makeFallbackSvg(img.dataset.label||img.alt||'Family Photo');
+  }
+}
+
+function populateTrack(){
+  var track=document.getElementById('famScrollTrack');
+  if(!track)return;
+  var html='';
+  [1, 2].forEach(function(){
+    FAM_SEQUENCE.forEach(function(item){
+      var cands=buildCandidatesForKey(item.key).join(',');
+      html+='<div class="fam-slide-item">'
+        +'<img src="'+item.key+'.jpeg" alt="'+item.label+'" data-label="'+item.label+'" data-candidates="'+cands+'" onerror="cycleImg(this)">'
+        +'</div>';
+    });
+  });
+  track.innerHTML=html;
+}
+
+populateTrack();
+
+var famAudioReadySrc = '';
+function initFamilyAudioSource(cb){
+  var candidates = [
+    'audio.mp4','audio.m4a','audio.mp3','audio.ogg','audio.wav','audio.mp4.mp4','audio',
+    'family.mp3','family.m4a','family.ogg','family.wav','music.mp3','song.mp3','bgm.mp3'
+  ];
+  var audioEl = document.getElementById('famBgAudio');
+  if(!audioEl) return;
+
+  function testIdx(i){
+    if(i >= candidates.length){
+      if(cb) cb(false);
+      return;
+    }
+    var probe = document.createElement('audio');
+    probe.preload = 'metadata';
+    probe.onloadedmetadata = function(){
+      famAudioReadySrc = candidates[i];
+      audioEl.src = famAudioReadySrc;
+      audioEl.load();
+      if(cb) cb(true);
+    };
+    probe.onerror = function(){
+      testIdx(i + 1);
+    };
+    probe.src = candidates[i];
+  }
+  testIdx(0);
+}
+
+function updateFamilyAudioUI(playing){
+  var btn = document.getElementById('famSoundBtn');
+  if(btn) btn.textContent = playing ? 'Mute Sound' : 'Play Sound';
+}
+
+function toggleFamilyAudio(){
+  var audioEl = document.getElementById('famBgAudio');
+  if(!audioEl) return;
+
+  function playNow(){
+    audioEl.muted = false;
+    audioEl.play().then(function(){
+      updateFamilyAudioUI(true);
+    }).catch(function(){});
+  }
+
+  if(!audioEl.paused && !audioEl.muted){
+    audioEl.pause();
+    updateFamilyAudioUI(false);
+    return;
+  }
+
+  if(!famAudioReadySrc){
+    initFamilyAudioSource(function(ok){
+      if(ok) playNow();
+    });
+  } else {
+    playNow();
+  }
+}
+
+initFamilyAudioSource();
+
+function tick(){document.getElementById('clock').textContent=new Date().toLocaleTimeString('en-GB')}
+tick();setInterval(tick,1000);
+var h=new Date().getHours(),n=document.getElementById('notif');
+n.textContent=(h<12?'Good morning':h<19?'Good afternoon':'Good evening')+'! Welcome to my website';
+</script>
+
+</body>
+</html>
