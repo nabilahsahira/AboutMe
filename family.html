@@ -35,7 +35,6 @@ body{
 a{color:inherit}
 :focus-visible{outline:2px solid var(--deep);outline-offset:4px}
 
-/* ===== Shared: notification bar, header, clock, footer ===== */
 .notif{
   background:var(--maroon-dark);
   color:var(--gold-light);
@@ -113,7 +112,6 @@ header{
   gap:14px;
 }
 
-/* Boxed A- A A+ Controls */
 .font-tools{
   display:inline-flex;
   align-items:center;
@@ -209,7 +207,6 @@ footer a{
 }
 footer a:hover{text-decoration:underline}
 
-/* ===== 50/50 Editorial Split: Text Left, Auto-Scroll Photos Right ===== */
 .fam-split-band{
   width:100%;
   min-height:600px;
@@ -219,7 +216,6 @@ footer a:hover{text-decoration:underline}
   background:var(--ivory);
 }
 
-/* Left Half: Editorial Copy with Website Font Family */
 .fam-left-copy{
   display:flex;
   flex-direction:column;
@@ -250,7 +246,6 @@ footer a:hover{text-decoration:underline}
   color:var(--deep);
 }
 
-/* Right Half: Ordered Auto-Scroll Photo Column (family1 -> family6, non-clickable, never freezes on hover) */
 .fam-right-media{
   position:relative;
   height:600px;
@@ -367,6 +362,7 @@ footer a:hover{text-decoration:underline}
       <p class="fam-body">
         Every milestone I reach begins with <strong>unconditional prayers, gentle guidance, and quiet warmth</strong> from my family. Through busy study days and full schedules, home remains the steady anchor that keeps me grounded.
       </p>
+      <audio id="famBgAudio" loop playsinline preload="auto"></audio>
     </div>
 
     <div class="fam-right-media" aria-label="Family photos auto-scroll">
@@ -429,10 +425,31 @@ var FAM_SEQUENCE=[
 var EXTS=['.jpeg','.jpg','.JPG','.JPEG','.jpg.jpg','.png','.webp'];
 
 function buildCandidatesForKey(key){
+  var numMatch=key.match(/(\d+)$/);
+  var num=numMatch?numMatch[1]:'';
+  var padded=num && num.length===1?'0'+num:num;
+  var variants=[
+    key,
+    key.toUpperCase(),
+    key.replace(/(\d+)$/,' $1'),
+    key.replace(/(\d+)$/,' $1').toUpperCase()
+  ];
+  if(num && padded){
+    variants.push('family'+padded);
+    variants.push('family '+padded);
+    variants.push('FAMILY '+padded);
+  }
+  var folders=['','images/','gallery/'];
   var list=[];
-  EXTS.forEach(function(ext){
-    list.push(key+ext);
-    list.push(key.replace(/(\d+)$/,' $1')+ext);
+  folders.forEach(function(dir){
+    variants.forEach(function(name){
+      EXTS.forEach(function(ext){
+        var candidate=dir+name+ext;
+        if(list.indexOf(candidate)===-1){
+          list.push(candidate);
+        }
+      });
+    });
   });
   return list;
 }
@@ -476,57 +493,25 @@ function populateTrack(){
 
 populateTrack();
 
-/* Silent Background Music */
 (function(){
-  var audioCandidates=['family.mp3','family.m4a','family.ogg','family.wav','music.mp3','song.mp3','bgm.mp3'];
-  var fileAudio=null;
-  var usingFileAudio=false;
-  var AudioCtx=window.AudioContext||window.webkitAudioContext;
-  var synthCtx=null;
-
-  function startSynth(){
-    if(!AudioCtx) return;
-    if(!synthCtx){
-      synthCtx=new AudioCtx();
-      var gain=synthCtx.createGain();
-      gain.gain.value=0.05;
-      gain.connect(synthCtx.destination);
-      var notes=[261.63, 329.63, 392.00, 493.88, 523.25, 392.00, 329.63, 293.66];
-      var step=0;
-      setInterval(function(){
-        if(!synthCtx || synthCtx.state!=='running') return;
-        var now=synthCtx.currentTime;
-        var osc=synthCtx.createOscillator();
-        var nGain=synthCtx.createGain();
-        osc.type='sine';
-        osc.frequency.setValueAtTime(notes[step%notes.length], now);
-        nGain.gain.setValueAtTime(0.001, now);
-        nGain.gain.exponentialRampToValueAtTime(0.35, now+0.08);
-        nGain.gain.exponentialRampToValueAtTime(0.001, now+0.78);
-        osc.connect(nGain);
-        nGain.connect(gain);
-        osc.start(now);
-        osc.stop(now+0.8);
-        step++;
-      }, 650);
-    }
-    if(synthCtx.state==='suspended'){
-      synthCtx.resume().catch(function(){});
-    }
-  }
+  var audioCandidates=[
+    'audio.mp4','audio.m4a','audio.mp3','audio.ogg','audio.wav','audio.mp4.mp4','audio',
+    'family.mp3','family.m4a','family.ogg','family.wav','music.mp3','song.mp3','bgm.mp3'
+  ];
+  var audioEl=document.getElementById('famBgAudio');
+  var readySrc='';
 
   function tryFindSong(idx){
-    if(idx>=audioCandidates.length){
-      startSynth();
-      return;
-    }
+    if(idx>=audioCandidates.length) return;
     var probe=new Audio();
     probe.preload='metadata';
     probe.onloadedmetadata=function(){
-      usingFileAudio=true;
-      fileAudio=new Audio(audioCandidates[idx]);
-      fileAudio.loop=true;
-      fileAudio.play().catch(function(){});
+      readySrc=audioCandidates[idx];
+      if(audioEl){
+        audioEl.src=readySrc;
+        audioEl.load();
+        audioEl.play().catch(function(){});
+      }
     };
     probe.onerror=function(){
       tryFindSong(idx+1);
@@ -537,16 +522,13 @@ populateTrack();
   tryFindSong(0);
 
   document.addEventListener('pointerdown', function unlockOnce(){
-    if(usingFileAudio && fileAudio && fileAudio.paused){
-      fileAudio.play().catch(function(){});
-    }else if(!usingFileAudio && synthCtx && synthCtx.state==='suspended'){
-      synthCtx.resume().catch(function(){});
+    if(audioEl && readySrc && audioEl.paused){
+      audioEl.play().catch(function(){});
     }
     document.removeEventListener('pointerdown', unlockOnce);
   }, {passive:true});
 })();
 
-// Clock and greeting
 function tick(){document.getElementById('clock').textContent=new Date().toLocaleTimeString('en-GB')}
 tick();setInterval(tick,1000);
 var h=new Date().getHours(),n=document.getElementById('notif');
