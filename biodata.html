@@ -39,7 +39,6 @@ body{
 a{color:inherit}
 :focus-visible{outline:2px solid var(--deep);outline-offset:4px}
 
-/* Top Greeting Marquee */
 .notif{
   background:var(--maroon-dark);
   color:var(--gold-light);
@@ -61,7 +60,6 @@ a{color:inherit}
   100%{transform:translateX(-100%)}
 }
 
-/* Header & Navigation */
 header{
   position:sticky;
   top:0;
@@ -119,7 +117,6 @@ header{
   gap:14px;
 }
 
-/* Boxed A- A A+ Controls */
 .font-tools{
   display:inline-flex;
   align-items:center;
@@ -177,7 +174,6 @@ header{
   flex-shrink:0;
 }
 
-/* Footer */
 footer{
   background:var(--maroon-dark);
   color:var(--gold-light);
@@ -220,11 +216,10 @@ footer a:hover{text-decoration:underline}
   padding:48px 28px 34px;
 }
 
-/* Kad Biodata Warna Swatch */
 .id-booklet-frame{
   max-width:1040px;
   margin:0 auto;
-  background:#E8DFD1 !important;
+  background:#E8DFD1;
   border:1px solid rgba(125,90,68,.35);
   border-radius:16px;
   padding:32px 36px;
@@ -238,7 +233,6 @@ footer a:hover{text-decoration:underline}
   align-items:center;
 }
 
-/* Bingkai Gambar Ringkas */
 .id-photo-box{
   width:100%;
   height:365px;
@@ -313,7 +307,6 @@ footer a:hover{text-decoration:underline}
   color:var(--deep);
 }
 
-/* Penghadang antara seksyen */
 .bio-divider{
   max-width:1240px;
   margin:4px auto 10px;
@@ -355,7 +348,6 @@ footer a:hover{text-decoration:underline}
   display:inline-block;
 }
 
-/* Things That I Love - Swatch Card */
 .hobby-section{
   max-width:1240px;
   margin:0 auto;
@@ -377,7 +369,7 @@ footer a:hover{text-decoration:underline}
   width:100%;
   max-width:680px;
   min-height:270px;
-  background-color:#E8DFD1 !important;
+  background-color:#E8DFD1;
   background-image:radial-gradient(rgba(61,40,26,.14) 1px, transparent 1px);
   background-size:18px 18px;
   border:1px solid rgba(125,90,68,.36);
@@ -469,7 +461,6 @@ footer a:hover{text-decoration:underline}
   color:var(--soft);
 }
 
-/* Polaroid Static Stage */
 .polaroid-carousel-wrap{
   display:none;
   width:100%;
@@ -482,9 +473,9 @@ footer a:hover{text-decoration:underline}
   overflow:visible;
 }
 .polaroid-carousel-wrap.is-open{
-  display:block !important;
-  opacity:1 !important;
-  visibility:visible !important;
+  display:block;
+  opacity:1;
+  visibility:visible;
 }
 
 .polaroid-track{
@@ -596,7 +587,6 @@ footer a:hover{text-decoration:underline}
   color:var(--deep);
 }
 
-/* Kotak Playlist Warna Swatch */
 .playlist-below-wrap{
   max-width:1040px;
   margin:0 auto;
@@ -604,7 +594,7 @@ footer a:hover{text-decoration:underline}
 }
 .eclipse-player-card{
   position:relative;
-  background:#E8DFD1 !important;
+  background:#E8DFD1;
   border:1px solid rgba(125,90,68,.35);
   border-radius:12px;
   box-shadow:0 14px 30px rgba(58,39,27,.09);
@@ -758,7 +748,6 @@ footer a:hover{text-decoration:underline}
   margin:0;
 }
 
-/* Grid 4 Pemain Spotify */
 .spotify-embeds-grid{
   display:grid;
   grid-template-columns:repeat(2, minmax(0, 1fr));
@@ -1103,7 +1092,7 @@ footer a:hover{text-decoration:underline}
 </footer>
 
 <script>
-try {
+(function(){
   var MIN_SCALE = 0.85, MAX_SCALE = 1.35, STEP = 0.1;
   var scale = Number(localStorage.getItem('ns_text_scale') || 1);
   var decBtn = document.getElementById('decFont');
@@ -1123,39 +1112,186 @@ try {
   if(decBtn) decBtn.addEventListener('click', function(){ applyScale(scale - STEP); });
   if(resetBtn) resetBtn.addEventListener('click', function(){ applyScale(1); });
   if(incBtn) incBtn.addEventListener('click', function(){ applyScale(scale + STEP); });
-} catch (err) {}
+})();
 
-var ns3Candidates=[
+function tick(){
+  var c = document.getElementById('clock');
+  if(c) c.textContent = new Date().toLocaleTimeString('en-GB');
+}
+tick();
+setInterval(tick, 1000);
+
+var h = new Date().getHours(), n = document.getElementById('notif');
+if(n) n.textContent = (h < 12 ? 'Good morning' : h < 19 ? 'Good afternoon' : 'Good evening') + '! Welcome to my website';
+
+function makePhotoPlaceholder(label){
+  var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="480" height="600" viewBox="0 0 480 600">'
+    + '<rect width="480" height="600" fill="#F3ECE0"/>'
+    + '<rect x="22" y="22" width="436" height="556" fill="none" stroke="#6B4F3B" stroke-width="1.5"/>'
+    + '<text x="240" y="290" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="24" fill="#3D281A">' + label + '</text>'
+    + '<text x="240" y="324" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" letter-spacing="2" fill="#8A6D5B">UPLOAD PHOTO TO FOLDER</text>'
+    + '</svg>';
+  return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+}
+
+var ns3Candidates = [
   'NS 3.jpeg','NS 3.jpg','NS 3.JPG','NS 3.JPEG','NS 3.png','NS 3.jpg.jpg',
   'ns 3.jpeg','ns 3.jpg','ns 3.JPG','ns 3.JPEG','ns 3.png','ns 3.jpg.jpg',
   'NS3.jpeg','NS3.jpg','NS3.JPG','NS3.JPEG','NS3.png','NS3.jpg.jpg',
-  'ns3.jpeg','ns3.jpg','ns3.JPG','ns3.JPEG','ns3.png','ns3.jpg.jpg'
+  'ns3.jpeg','ns3.jpg','ns3.JPG','ns3.JPEG','ns3.png','ns3.jpg.jpg',
+  'images/NS 3.jpeg','images/NS 3.jpg','images/NS3.jpg','images/ns3.jpg',
+  'gallery/NS 3.jpeg','gallery/NS 3.jpg','gallery/NS3.jpg','gallery/ns3.jpg'
 ];
 function tryNs3Ext(img){
-  var idx=Number(img.dataset.ns3Idx||0)+1;
-  img.dataset.ns3Idx=idx;
-  if(idx<ns3Candidates.length){
-    img.src=ns3Candidates[idx];
+  var idx = Number(img.dataset.ns3Idx || 0) + 1;
+  img.dataset.ns3Idx = idx;
+  if(idx < ns3Candidates.length){
+    img.src = ns3Candidates[idx];
+  } else if(!img.dataset.done){
+    img.dataset.done = '1';
+    img.src = makePhotoPlaceholder('Nabilah Sahira');
   }
 }
 
 function makeVintagePlaceholder(label){
-  var svg='<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400" viewBox="0 0 600 400">'
-    +'<rect width="600" height="400" fill="#E8DFD1"/>'
-    +'<rect x="24" y="24" width="552" height="352" fill="none" stroke="#5C4332" stroke-width="1.5"/>'
-    +'<text x="300" y="192" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-weight="bold" font-size="28" fill="#3D281A">'+label+'</text>'
-    +'<text x="300" y="226" text-anchor="middle" font-family="Arial, sans-serif" font-weight="bold" font-size="11" letter-spacing="2" fill="#7A5C48">CHECK FILE IN FOLDER</text>'
-    +'</svg>';
-  return 'data:image/svg+xml;charset=UTF-8,'+encodeURIComponent(svg);
+  var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400" viewBox="0 0 600 400">'
+    + '<rect width="600" height="400" fill="#E8DFD1"/>'
+    + '<rect x="24" y="24" width="552" height="352" fill="none" stroke="#5C4332" stroke-width="1.5"/>'
+    + '<text x="300" y="192" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-weight="bold" font-size="28" fill="#3D281A">' + label + '</text>'
+    + '<text x="300" y="226" text-anchor="middle" font-family="Arial, sans-serif" font-weight="bold" font-size="11" letter-spacing="2" fill="#7A5C48">CHECK FILE IN FOLDER</text>'
+    + '</svg>';
+  return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
 }
 
-var icecreamCandidates=[
+var icecreamCandidates = [
   'icecream.jpeg','icecream.jpg','icecream.JPG','icecream.JPEG','icecream.png','icecream.jpg.jpg',
-  'ICECREAM.jpeg','ICECREAM.jpg','ICECREAM.JPG','ICECREAM.JPEG','ice cream.jpeg','ice cream.jpg'
+  'ICECREAM.jpeg','ICECREAM.jpg','ICECREAM.JPG','ICECREAM.JPEG','ice cream.jpeg','ice cream.jpg',
+  'images/icecream.jpeg','images/icecream.jpg','gallery/icecream.jpeg','gallery/icecream.jpg'
 ];
 function tryIcecreamExt(img){
-  var idx=Number(img.dataset.iceIdx||0)+1;
-  img.dataset.iceIdx=idx;
-  if(idx<icecreamCandidates.length){
-    img.src=icecreamCandidates[idx];
-  }else if(!img.dat
+  var idx = Number(img.dataset.iceIdx || 0) + 1;
+  img.dataset.iceIdx = idx;
+  if(idx < icecreamCandidates.length){
+    img.src = icecreamCandidates[idx];
+  } else if(!img.dataset.done){
+    img.dataset.done = '1';
+    img.src = makeVintagePlaceholder('Ice cream');
+  }
+}
+
+var meowCandidates = [
+  'meow.jpeg','meow.jpg','meow.JPG','meow.JPEG','meow.png','meow.webp',
+  'cat.jpeg','cat.jpg','cats.jpeg','cats.jpg',
+  'images/meow.jpeg','images/meow.jpg','gallery/meow.jpeg','gallery/meow.jpg'
+];
+function tryMeowExt(img){
+  var idx = Number(img.dataset.meowIdx || 0) + 1;
+  img.dataset.meowIdx = idx;
+  if(idx < meowCandidates.length){
+    img.src = meowCandidates[idx];
+  } else if(!img.dataset.done){
+    img.dataset.done = '1';
+    img.src = makeVintagePlaceholder('Cats');
+  }
+}
+
+var kdramaCandidates = [
+  'kdrama.mp4','video/kdrama.mp4','kdrama.webm','video/kdrama.webm'
+];
+function tryKdramaVideoExt(video){
+  var idx = Number(video.dataset.vidIdx || 0) + 1;
+  video.dataset.vidIdx = idx;
+  if(idx < kdramaCandidates.length){
+    video.src = kdramaCandidates[idx];
+    video.load();
+  }
+}
+
+function formatTimeSec(sec){
+  if(!isFinite(sec) || sec < 0) return '0:00';
+  var total = Math.floor(sec);
+  var m = Math.floor(total / 60);
+  var s = total % 60;
+  return m + ':' + (s < 10 ? '0' + s : s);
+}
+
+function updateKdramaDuration(){
+  var v = document.getElementById('kdramaVideo');
+  var badge = document.getElementById('kdramaTimeBadge');
+  if(!v || !badge) return;
+  badge.textContent = formatTimeSec(v.currentTime) + ' / ' + formatTimeSec(v.duration);
+}
+
+function renderSpeakerIcon(muted){
+  var iconBox = document.getElementById('kdramaSpeakerIcon');
+  if(!iconBox) return;
+  if(muted){
+    iconBox.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg>';
+  } else {
+    iconBox.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>';
+  }
+}
+
+function toggleKdramaSound(ev){
+  if(ev) ev.stopPropagation();
+  var v = document.getElementById('kdramaVideo');
+  if(!v) return;
+  v.muted = !v.muted;
+  v.play().catch(function(){});
+  renderSpeakerIcon(v.muted);
+}
+
+function openHobbyPaper(){
+  var sheet = document.getElementById('newspaperSheet');
+  var wrap = document.getElementById('polaroidCarouselWrap');
+  var v = document.getElementById('kdramaVideo');
+  if(sheet) sheet.style.display = 'none';
+  if(wrap){
+    wrap.classList.add('is-open');
+    wrap.style.display = 'block';
+  }
+  if(v){
+    v.play().catch(function(){});
+    renderSpeakerIcon(v.muted);
+    updateKdramaDuration();
+  }
+}
+
+function returnToFrontPage(){
+  var sheet = document.getElementById('newspaperSheet');
+  var wrap = document.getElementById('polaroidCarouselWrap');
+  var v = document.getElementById('kdramaVideo');
+  if(wrap){
+    wrap.classList.remove('is-open');
+    wrap.style.display = 'none';
+  }
+  if(v) v.muted = true;
+  renderSpeakerIcon(true);
+  if(sheet) sheet.style.display = '';
+}
+
+function toggleRadio(){
+  var disc = document.getElementById('radioDisc');
+  var btn = document.getElementById('radioToggle');
+  if(!disc) return;
+  var isPaused = disc.classList.toggle('paused');
+  if(btn) btn.textContent = isPaused ? 'Spin Vinyl' : 'Pause Vinyl';
+}
+
+function selectTrack(idx){
+  var slots = document.querySelectorAll('#spotifyEmbedsGrid .spotify-embed-slot');
+  slots.forEach(function(slot, i){
+    slot.classList.toggle('is-current', i === idx);
+  });
+  var disc = document.getElementById('radioDisc');
+  var btn = document.getElementById('radioToggle');
+  if(disc && disc.classList.contains('paused')){
+    disc.classList.remove('paused');
+    if(btn) btn.textContent = 'Pause Vinyl';
+  }
+}
+
+renderSpeakerIcon(true);
+</script>
+</body>
+</html>
