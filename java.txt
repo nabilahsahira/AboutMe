@@ -1,0 +1,52 @@
+(function(){
+  var MIN_SCALE = 0.85, MAX_SCALE = 1.35, STEP = 0.1;
+  var scale = Number(localStorage.getItem('ns_text_scale') || 1);
+  var decBtn = document.getElementById('decFont');
+  var resetBtn = document.getElementById('resetFont');
+  var incBtn = document.getElementById('incFont');
+
+  function applyScale(val){
+    scale = Math.min(MAX_SCALE, Math.max(MIN_SCALE, Number(val.toFixed(2))));
+    document.documentElement.style.setProperty('--text-scale', scale);
+    localStorage.setItem('ns_text_scale', scale);
+
+    if(resetBtn) resetBtn.classList.toggle('is-active', Math.abs(scale - 1) < 0.01);
+    if(decBtn) decBtn.classList.toggle('is-active', scale < 0.99);
+    if(incBtn) incBtn.classList.toggle('is-active', scale > 1.01);
+  }
+
+  applyScale(scale);
+  if(decBtn) decBtn.addEventListener('click', function(){ applyScale(scale - STEP); });
+  if(resetBtn) resetBtn.addEventListener('click', function(){ applyScale(1); });
+  if(incBtn) incBtn.addEventListener('click', function(){ applyScale(scale + STEP); });
+})();
+
+var nsCandidates=[
+  'NS 1','NS 1.jpeg','NS 1.jpg','NS 1.JPG','NS 1.JPEG','NS 1.png','NS 1.webp','NS 1.jpg.jpg',
+  'ns 1','ns 1.jpeg','ns 1.jpg','ns 1.JPG','ns 1.JPEG','ns 1.png','ns 1.webp','ns 1.jpg.jpg',
+  'NS1','NS1.jpeg','NS1.jpg','NS1.JPG','NS1.JPEG','NS1.png','NS1.webp','NS1.jpg.jpg',
+  'ns1','ns1.jpeg','ns1.jpg','ns1.JPG','ns1.JPEG','ns1.png','ns1.webp','ns1.jpg.jpg',
+  'ns_1.jpeg','ns_1.jpg','ns_1.png','ns-1.jpeg','ns-1.jpg','ns-1.png',
+  'images/NS 1.jpeg','images/NS 1.jpg','images/NS1.jpg','images/ns1.jpg',
+  'gallery/NS 1.jpeg','gallery/NS 1.jpg','gallery/NS1.jpg','gallery/ns1.jpg'
+];
+
+function tryNsExt(img){
+  var idx=Number(img.dataset.nsIdx||0)+1;
+  img.dataset.nsIdx=idx;
+  if(idx<nsCandidates.length){
+    img.src=nsCandidates[idx];
+  } else {
+    img.style.display='none';
+  }
+}
+
+function tick(){
+  var el=document.getElementById('clock');
+  if(el) el.textContent=new Date().toLocaleTimeString('en-GB');
+}
+tick();
+setInterval(tick,1000);
+
+var h=new Date().getHours(),n=document.getElementById('notif');
+if(n) n.textContent=(h<12?'Good morning':h<19?'Good afternoon':'Good evening')+'! Welcome to my website';
