@@ -824,6 +824,7 @@ footer a:hover{text-decoration:underline}
   margin-top:6px;
 }
 .spotify-embed-slot{
+  position:relative;
   border-radius:12px;
   overflow:hidden;
   background:#231F1D;
@@ -839,6 +840,13 @@ footer a:hover{text-decoration:underline}
   width:100%;
   height:80px;
   border:0;
+}
+.spotify-box-link{
+  position:absolute;
+  inset:0;
+  z-index:2;
+  display:block;
+  text-decoration:none;
 }
 
 .pill-action-btn{
@@ -1125,6 +1133,7 @@ footer a:hover{text-decoration:underline}
                 allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
                 loading="lazy"
                 title="Spotify Track 01"></iframe>
+              <a class="spotify-box-link" href="https://open.spotify.com/track/6DH13QYXK7lKkYHSU88N48" target="_blank" rel="noopener noreferrer" aria-label="Open Who Knows on Spotify"></a>
             </div>
 
             <div class="spotify-embed-slot" onclick="selectTrack(1)">
@@ -1133,6 +1142,7 @@ footer a:hover{text-decoration:underline}
                 allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
                 loading="lazy"
                 title="Spotify Track 02"></iframe>
+              <a class="spotify-box-link" href="https://open.spotify.com/track/4XYCWx98N3h7Y4FtDFmpd5" target="_blank" rel="noopener noreferrer" aria-label="Open purple on Spotify"></a>
             </div>
 
             <div class="spotify-embed-slot" onclick="selectTrack(2)">
@@ -1141,6 +1151,7 @@ footer a:hover{text-decoration:underline}
                 allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
                 loading="lazy"
                 title="Spotify Track 03"></iframe>
+              <a class="spotify-box-link" href="https://open.spotify.com/track/5N3hjp1WNayUPZrA8kJmJP" target="_blank" rel="noopener noreferrer" aria-label="Open Please Please Please on Spotify"></a>
             </div>
 
             <div class="spotify-embed-slot" onclick="selectTrack(3)">
@@ -1149,6 +1160,7 @@ footer a:hover{text-decoration:underline}
                 allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
                 loading="lazy"
                 title="Spotify Track 04"></iframe>
+              <a class="spotify-box-link" href="https://open.spotify.com/track/0c9kI2G2rtBJ9Z2VYLD8k2" target="_blank" rel="noopener noreferrer" aria-label="Open Menunggumu on Spotify"></a>
             </div>
           </div>
         </div>
@@ -1201,95 +1213,141 @@ footer a:hover{text-decoration:underline}
   if(incBtn) incBtn.addEventListener('click', function(){ applyScale(scale + STEP); });
 })();
 
+function tryExtFallback(img, candidates){
+  if(!img)return;
+  var idx = Number(img.dataset.extIdx || 0) + 1;
+  img.dataset.extIdx = idx;
+  if(idx < candidates.length){
+    img.src = candidates[idx];
+  }
+}
 function tryNs3Ext(img){
-  var cands = [
-    'nabilah2.jpeg','nabilah2.jpg','nabilah2.JPG','nabilah2.JPEG','nabilah2.png','nabilah2.webp',
-    'NABILAH2.jpeg','NABILAH2.jpg','NABILAH2.JPG','NABILAH2.JPEG','NABILAH2.png',
-    'nabilah 2.jpeg','nabilah 2.jpg','nabilah 2.png',
-    'images/nabilah2.jpeg','images/nabilah2.jpg','images/nabilah2.png',
-    'gallery/nabilah2.jpeg','gallery/nabilah2.jpg','gallery/nabilah2.png'
-  ];
-  var idx = Number(img.dataset.idx || 0) + 1;
-  img.dataset.idx = idx;
-  if(idx < cands.length) img.src = cands[idx];
-  else img.style.display = 'none';
+  tryExtFallback(img, ['nabilah2.jpeg','nabilah2.jpg','nabilah2.JPG','nabilah2.JPEG','nabilah2.png','nabilah2.webp','nabilah3.jpeg','nabilah3.jpg','nabilah3.png','nabilah.jpeg','nabilah.jpg','nabilah.png']);
 }
-
-function openHobbyPaper(){
-  var sheet = document.getElementById('newspaperSheet');
-  var wrap = document.getElementById('polaroidCarouselWrap');
-  if(sheet) sheet.style.display = 'none';
-  if(wrap) wrap.classList.add('is-open');
-}
-
-function returnToFrontPage(){
-  var sheet = document.getElementById('newspaperSheet');
-  var wrap = document.getElementById('polaroidCarouselWrap');
-  if(wrap) wrap.classList.remove('is-open');
-  if(sheet) sheet.style.display = '';
-}
-
 function tryIcecreamExt(img){
-  var cands = ['icecream.jpeg','icecream.jpg','icecream.JPG','icecream.png','ice cream.jpeg','ice cream.jpg'];
-  var idx = Number(img.dataset.idx || 0) + 1;
-  img.dataset.idx = idx;
-  if(idx < cands.length) img.src = cands[idx];
-  else img.style.display = 'none';
+  tryExtFallback(img, ['icecream.jpeg','icecream.jpg','icecream.JPG','icecream.JPEG','icecream.png','icecream.webp','ice cream.jpeg','ice cream.jpg','ice cream.png']);
 }
-
 function tryMeowExt(img){
-  var cands = ['meow.jpeg','meow.jpg','meow.JPG','meow.png','cat.jpeg','cat.jpg'];
-  var idx = Number(img.dataset.idx || 0) + 1;
-  img.dataset.idx = idx;
-  if(idx < cands.length) img.src = cands[idx];
-  else img.style.display = 'none';
+  tryExtFallback(img, ['meow.jpeg','meow.jpg','meow.JPG','meow.JPEG','meow.png','meow.webp','cat.jpeg','cat.jpg','cat.png','cats.jpeg','cats.jpg','cats.png']);
 }
 
 function tryKdramaVideoExt(vid){
-  var cands = ['kdrama.mp4','kdrama.webm','kdrama.mov'];
-  var idx = Number(vid.dataset.idx || 0) + 1;
-  vid.dataset.idx = idx;
-  if(idx < cands.length) vid.src = cands[idx];
-}
-
-function fmtTime(sec){
-  if(!isFinite(sec) || sec < 0) return '0:00';
-  var m = Math.floor(sec / 60);
-  var s = Math.floor(sec % 60);
-  return m + ':' + (s < 10 ? '0' : '') + s;
-}
-
-function updateKdramaDuration(){
-  var v = document.getElementById('kdramaVideo');
-  var b = document.getElementById('kdramaTimeBadge');
-  if(v && b){
-    b.textContent = fmtTime(v.currentTime) + ' / ' + fmtTime(v.duration);
+  if(!vid)return;
+  var candidates = ['kdrama.mp4','kdrama.MP4','kdrama.webm','kdrama.WEBM','kdrama.mov','kdrama.MOV','k-drama.mp4','kdrama.jpeg','kdrama.jpg','kdrama.png'];
+  var idx = Number(vid.dataset.extIdx || 0) + 1;
+  vid.dataset.extIdx = idx;
+  if(idx < candidates.length){
+    vid.src = candidates[idx];
+    vid.load();
   }
 }
 
-function renderSpeakerIcon(muted){
-  var el = document.getElementById('kdramaSpeakerIcon');
-  if(!el) return;
-  el.innerHTML = muted
-    ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5L6 9H2v6h4l5 4V5z"></path><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg>'
-    : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5L6 9H2v6h4l5 4V5z"></path><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>';
+function formatSec(sec){
+  if(!isFinite(sec) || sec < 0)return '0:00';
+  var total = Math.floor(sec);
+  var m = Math.floor(total / 60);
+  var s = total % 60;
+  return m + ':' + (s < 10 ? '0' + s : s);
+}
+
+function updateKdramaDuration(){
+  var vid = document.getElementById('kdramaVideo');
+  var badge = document.getElementById('kdramaTimeBadge');
+  if(!vid || !badge)return;
+  var cur = formatSec(vid.currentTime);
+  var dur = formatSec(vid.duration);
+  badge.textContent = cur + ' / ' + dur;
+}
+
+function renderKdramaSpeakerIcon(muted){
+  var iconBox = document.getElementById('kdramaSpeakerIcon');
+  if(!iconBox)return;
+  if(muted){
+    iconBox.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg>';
+  }else{
+    iconBox.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>';
+  }
 }
 
 function toggleKdramaSound(e){
-  if(e) e.stopPropagation();
-  var v = document.getElementById('kdramaVideo');
-  if(!v) return;
-  v.muted = !v.muted;
-  renderSpeakerIcon(v.muted);
+  if(e)e.stopPropagation();
+  var vid = document.getElementById('kdramaVideo');
+  if(!vid)return;
+  vid.muted = !vid.muted;
+  if(!vid.muted){
+    vid.volume = 1;
+    var p = vid.play();
+    if(p && typeof p.catch === 'function')p.catch(function(){});
+  }
+  renderKdramaSpeakerIcon(vid.muted);
 }
-renderSpeakerIcon(true);
 
+var isPaperOpen = false;
+var currentIndex = 1;
+var totalPolaroids = 3;
+
+function updatePolaroidPositions(){
+  var cards = document.querySelectorAll('#polaroidTrack .polaroid-card');
+  cards.forEach(function(card){
+    var idx = Number(card.getAttribute('data-index'));
+    var offset = (idx - currentIndex + totalPolaroids) % totalPolaroids;
+    card.classList.remove('pos-center', 'pos-left', 'pos-right');
+    if(offset === 0){
+      card.classList.add('pos-center');
+    }else if(offset === 1){
+      card.classList.add('pos-right');
+    }else{
+      card.classList.add('pos-left');
+    }
+  });
+}
+
+function openHobbyPaper(){
+  var paper = document.getElementById('newspaperSheet');
+  var wrap = document.getElementById('polaroidCarouselWrap');
+  var vid = document.getElementById('kdramaVideo');
+  if(!paper || !wrap)return;
+  isPaperOpen = true;
+  currentIndex = 1;
+  paper.style.display = 'none';
+  wrap.classList.add('is-open');
+  updatePolaroidPositions();
+  if(vid){
+    vid.muted = true;
+    renderKdramaSpeakerIcon(true);
+    var p = vid.play();
+    if(p && typeof p.catch === 'function')p.catch(function(){});
+    updateKdramaDuration();
+  }
+}
+
+function returnToFrontPage(){
+  var paper = document.getElementById('newspaperSheet');
+  var wrap = document.getElementById('polaroidCarouselWrap');
+  var vid = document.getElementById('kdramaVideo');
+  if(!paper || !wrap)return;
+  isPaperOpen = false;
+  wrap.classList.remove('is-open');
+  paper.style.display = 'flex';
+  if(vid){
+    vid.muted = true;
+    renderKdramaSpeakerIcon(true);
+    vid.pause();
+  }
+}
+
+var radioSpinning = true;
 function toggleRadio(){
+  radioSpinning = !radioSpinning;
   var disc = document.getElementById('radioDisc');
   var btn = document.getElementById('radioToggle');
-  if(!disc || !btn) return;
-  var paused = disc.classList.toggle('paused');
-  btn.textContent = paused ? 'Spin Vinyl' : 'Pause Vinyl';
+  if(disc){
+    if(radioSpinning) disc.classList.remove('paused');
+    else disc.classList.add('paused');
+  }
+  if(btn){
+    btn.textContent = radioSpinning ? 'Pause Vinyl' : 'Spin Vinyl';
+  }
 }
 
 function selectTrack(index){
@@ -1297,20 +1355,19 @@ function selectTrack(index){
   slots.forEach(function(slot, i){
     slot.classList.toggle('is-current', i === index);
   });
+  if(!radioSpinning){
+    toggleRadio();
+  }
 }
 
-function tick(){
-  var c = document.getElementById('clock');
-  if(c) c.textContent = new Date().toLocaleTimeString('en-GB');
-}
-tick();
-setInterval(tick, 1000);
+updatePolaroidPositions();
+renderKdramaSpeakerIcon(true);
+updateKdramaDuration();
 
-var h = new Date().getHours();
-var n = document.getElementById('notif');
-if(n){
-  n.textContent = (h < 12 ? 'Good morning' : h < 19 ? 'Good afternoon' : 'Good evening') + '! Welcome to my website';
-}
+function tick(){document.getElementById('clock').textContent=new Date().toLocaleTimeString('en-GB')}
+tick();setInterval(tick,1000);
+var h=new Date().getHours(),n=document.getElementById('notif');
+n.textContent=(h<12?'Good morning':h<19?'Good afternoon':'Good evening')+'! Welcome to my website';
 </script>
 
 </body>
