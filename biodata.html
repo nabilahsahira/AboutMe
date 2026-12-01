@@ -942,11 +942,11 @@ footer a:hover{text-decoration:underline}
 </style>
 </head>
 
-<body>
+<body id="top">
 
 <div class="notif"><span id="notif" class="notif-track"></span></div>
 
-<header id="top">
+<header>
   <div class="nav">
     <a class="brand" href="index.html" aria-label="Home">NS</a>
     <nav class="links">
@@ -1173,7 +1173,7 @@ footer a:hover{text-decoration:underline}
   <div class="foot-in">
     <div class="foot-top-line" aria-hidden="true"></div>
     <p class="mark">NS</p>
-    <p><a href="#top">&uarr; Back to top</a></p>
+    <p><a href="#top" id="backToTop">&uarr; Back to top</a></p>
     <p><b>Site Map:</b></p>
     <ul class="sitemap">
       <li><a href="index.html">Home</a></li>
@@ -1212,6 +1212,32 @@ footer a:hover{text-decoration:underline}
   if(resetBtn) resetBtn.addEventListener('click', function(){ applyScale(1); });
   if(incBtn) incBtn.addEventListener('click', function(){ applyScale(scale + STEP); });
 })();
+
+(function(){
+  var topBtn = document.getElementById('backToTop');
+  if(!topBtn) return;
+  topBtn.addEventListener('click', function(e){
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+})();
+
+var nsCandidates=[
+  'nabilah1.jpeg','nabilah1.jpg','nabilah1.JPG','nabilah1.JPEG','nabilah1.png','nabilah1.webp','nabilah1.jpg.jpg',
+  'NABILAH1.jpeg','NABILAH1.jpg','NABILAH1.JPG','NABILAH1.JPEG','NABILAH1.png','NABILAH1.webp',
+  'nabilah 1.jpeg','nabilah 1.jpg','nabilah 1.png','nabilah 1.webp',
+  'images/nabilah1.jpeg','images/nabilah1.jpg','images/nabilah1.png','images/nabilah1.webp',
+  'gallery/nabilah1.jpeg','gallery/nabilah1.jpg','gallery/nabilah1.png','gallery/nabilah1.webp'
+];
+function tryNsExt(img){
+  var idx=Number(img.dataset.nsIdx||0)+1;
+  img.dataset.nsIdx=idx;
+  if(idx<nsCandidates.length){
+    img.src=nsCandidates[idx];
+  } else {
+    img.style.display='none';
+  }
+}
 
 function tryExtFallback(img, candidates){
   if(!img)return;
